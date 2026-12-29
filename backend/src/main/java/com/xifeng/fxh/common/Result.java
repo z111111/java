@@ -5,7 +5,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 /**
- * 统一返回结构：code / message / data / traceId
+ * 统一返回结构：code / message / data / traceId/ timeStamp
  */
 @Data
 public class Result<T> implements Serializable {
@@ -14,6 +14,7 @@ public class Result<T> implements Serializable {
     private String message;
     private T data;
     private String traceId;
+    private Long timeStamp;
 
     public static <T> Result<T> ok() {
         return ok(null);
@@ -41,6 +42,7 @@ public class Result<T> implements Serializable {
         result.setMessage(message);
         result.setData(data);
         result.setTraceId(TraceContext.get());
+        result.setTimeStamp(System.currentTimeMillis());
         return result;
     }
 }

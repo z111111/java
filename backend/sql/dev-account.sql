@@ -5,6 +5,7 @@ START TRANSACTION;
 INSERT INTO sys_user (user_code, phone, password_hash, real_name, role, status, remark)
 SELECT 'ZDTEST001', '13800000000', '$2a$10$vYqrZrdr3P7rdw4hbbzaFOGOJje3aPtDpXztOwwOc4IXMwFbcuci2', '默认测试账号', 'terminal', 'active', '本地开发测试账号'
 WHERE NOT EXISTS (SELECT 1 FROM sys_user WHERE phone = '13800000000');
+
 INSERT INTO terminal_info (user_id, terminal_code, terminal_name, org_name, status)
 SELECT u.id, 'TEST001', '测试终端门店', '本地测试组织', 'active'
 FROM sys_user u
