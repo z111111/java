@@ -1,0 +1,79 @@
+/* 移动端 H5 基础样式 */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #app {
+  margin: 0;
+  min-height: 100%;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  color: var(--fxh-ink);
+  background: var(--fxh-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fxh-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fxh-bg);
+}
+
+.fxh-page-body {
+  flex: 1;
+  padding-bottom: calc(var(--fxh-tabbar-height) + env(safe-area-inset-bottom));
+}
+
+.fxh-page-body--plain {
+  padding-bottom: 0;
+}
+
+.fxh-placeholder {
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--fxh-muted);
+  font-size: 14px;
+}
+
+.fxh-placeholder__title {
+  margin: 0 0 8px;
+  color: var(--fxh-ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.fxh-primary-btn {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--fxh-red), var(--fxh-red-dark));
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* 覆盖 Vant2 主题色 */
+.van-button--primary {
+  background-color: var(--fxh-red);
+  border-color: var(--fxh-red);
+}
+
+.van-nav-bar {
+  background: #fff;
+}
+
+.van-nav-bar__title {
+  color: var(--fxh-ink);
+  font-weight: 600;
+}
+
+.van-nav-bar .van-icon {
+  color: var(--fxh-ink);
+}

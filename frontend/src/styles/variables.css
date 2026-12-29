@@ -1,0 +1,16 @@
+/* 凤香荟公共配色，沿用原型主色与金色 */
+:root {
+  --fxh-red: #c2102b;
+  --fxh-red-dark: #96081c;
+  --fxh-gold: #f3d094;
+  --fxh-gold-deep: #d6ac63;
+  --fxh-cream: #fdf6e7;
+  --fxh-paper: #f7f2e9;
+  --fxh-ink: #1f1f22;
+  --fxh-ink-2: #4b4b52;
+  --fxh-muted: #9b9ba3;
+  --fxh-line: #f0eef0;
+  --fxh-bg: #f5f5f7;
+  --fxh-green: #2f9e6a;
+  --fxh-tabbar-height: 56px;
+}

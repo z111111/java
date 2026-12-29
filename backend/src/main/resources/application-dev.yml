@@ -1,0 +1,43 @@
+# 开发环境配置：仅留连接占位，不写真实账号密码
+# 本地启动时通过环境变量 FXH_DB_URL / FXH_DB_USERNAME / FXH_DB_PASSWORD 注入
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${FXH_DB_URL:jdbc:mysql://127.0.0.1:3306/fxh?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false}
+    username: ${FXH_DB_USERNAME:}
+    password: ${FXH_DB_PASSWORD:}
+    hikari:
+      # 无数据库时延迟建连，保证骨架可独立启动
+      initialization-fail-timeout: -1
+      minimum-idle: 0
+  data:
+    redis:
+      host: ${FXH_REDIS_HOST:127.0.0.1}
+      port: ${FXH_REDIS_PORT:6379}
+      password: ${FXH_REDIS_PASSWORD:}
+      database: ${FXH_REDIS_DB:0}
+      timeout: 3s
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      id-type: auto
+      # 逻辑删除字段（对应建表 DDL 的 deleted）
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+fxh:
+  jwt:
+    # 通过 FXH_JWT_SECRET 注入 Base64 编码的 HS256 密钥；为空时运行时生成临时密钥（仅用于本地骨架联调）
+    secret: ${FXH_JWT_SECRET:}
+
+logging:
+  level:
+    com.xifeng.fxh: debug
+  pattern:
+    # 日志中输出 traceId，与统一返回的 traceId 对应
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId:-}] %-5level %logger{36} - %msg%n"
