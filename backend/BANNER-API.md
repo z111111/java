@@ -16,6 +16,8 @@
 
 新库先执行 sql/init.sql，再执行 sql/banner.sql；已有库只需执行 sql/banner.sql。脚本不自动发布图片，也不覆盖已有数据。
 
+本地展示可继续执行 `sql/banner-data.sql`，添加四张官网产品图，分别为红西凤、珍藏版、七彩西凤和酒海陈藏系列，排序为 10/20/30/40，状态 active。脚本按图片路径检查是否已存在，重复执行不重复添加，也不覆盖已配置的记录。图片已保存至前端 `public/banners/`，来源见该目录 SOURCES.md。
+
 运营图片放在前端 public/banners/ 下，或使用可访问的 HTTPS 图片地址，再写入 home_banner 的 title/image_url/sort_order/status。建议使用与截图顶部区域一致的正方形图片，前端等比完整显示。不要将整张手机截图作为宣传图。默认 disabled，需要发布时设置 active。此次不约定点击跳转。
 
 ## 验证
