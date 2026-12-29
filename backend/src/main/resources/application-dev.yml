@@ -21,8 +21,6 @@ spring:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
-    # 使用全局 SQL 模板日志，关闭 MyBatis 原始参数及结果输出。
-    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
   global-config:
     db-config:
       id-type: auto

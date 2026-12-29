@@ -4,6 +4,7 @@ E:\项目\app2\backend\src\main\java\com\xifeng\fxh\common\TraceContext.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\config\MetaObjectHandlerImpl.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\config\MybatisPlusConfig.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\config\RedisConfig.java
+E:\项目\app2\backend\src\main\java\com\xifeng\fxh\config\SqlLoggingInterceptor.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\config\TraceIdFilter.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\config\WebConfig.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\controller\AuthController.java

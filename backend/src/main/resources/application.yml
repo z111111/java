@@ -12,6 +12,9 @@ spring:
 
 mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    # 由全局拦截器记录 SQL 模板，禁止原始参数和查询结果日志。
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
 
 logging:
   level:

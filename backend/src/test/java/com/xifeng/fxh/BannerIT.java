@@ -10,6 +10,11 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 import com.xifeng.fxh.service.JwtTokenService;
+import com.xifeng.fxh.config.SqlLoggingInterceptor;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
+import org.slf4j.LoggerFactory;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -25,6 +30,22 @@ class BannerIT {
     @Autowired SqlSessionTemplate sqlSession;
     @Autowired MockMvc mvc;
     @Autowired JwtTokenService tokens;
+
+    @Test
+    void actualMybatisPlusQueryEmitsSqlTemplateLog() {
+        Logger logger = (Logger) LoggerFactory.getLogger(SqlLoggingInterceptor.class);
+        ListAppender<ILoggingEvent> events = new ListAppender<>();
+        events.start();
+        logger.addAppender(events);
+        try {
+            mapper.selectVisible();
+            assertThat(events.list).anySatisfy(event -> assertThat(event.getFormattedMessage())
+                    .contains("BannerMapper.selectVisible", "SELECT", "success=true", "durationMs="));
+        } finally {
+            logger.detachAppender(events);
+            events.stop();
+        }
+    }
 
     @Test
     void filtersPublicationWindowStatusAndDeletionAndOrdersResults() {

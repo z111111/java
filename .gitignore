@@ -1,2 +1,4 @@
 /frontend/.playwright-cli/
 /frontend/dist/
+/backend/logs/
+/logs/

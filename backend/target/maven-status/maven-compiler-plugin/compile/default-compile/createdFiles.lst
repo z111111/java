@@ -11,6 +11,7 @@ com\xifeng\fxh\exception\BizException.class
 com\xifeng\fxh\common\Result.class
 com\xifeng\fxh\dto\LoginRequest.class
 com\xifeng\fxh\mapper\SysLoginLogMapper.class
+com\xifeng\fxh\config\SqlLoggingInterceptor.class
 com\xifeng\fxh\entity\PromoterInfo.class
 com\xifeng\fxh\entity\BaseEntity.class
 com\xifeng\fxh\entity\SysUser.class

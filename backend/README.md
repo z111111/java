@@ -1,5 +1,16 @@
 # 本地数据库
 
+## 全局日志
+
+控制台和 `logs/fxh-server.log` 统一携带 traceId，可通过响应头 `X-Trace-Id` 关联请求。
+请求日志记录方法、路径、HTTP 状态、是否正常完成及耗时；业务错误码及系统异常由全局异常处理器记录。
+SQL 日志全局记录 Mapper 方法、占位符 SQL 模板、成功状态及耗时，不打印绑定参数和查询结果。
+请求头、查询参数及请求/响应体不进入访问日志，避免记录密码、验证码和 JWT。
+
+文件按天或达到 10MB 滚动，保留 14 天，归档总量上限 1GB。
+可通过 `FXH_LOG_FILE` 指定文件位置；相对路径以服务启动目录为基准。
+SQL 模板日志级别由 `logging.level.com.xifeng.fxh.config.SqlLoggingInterceptor` 控制，默认 DEBUG。
+
 开发环境默认连接 MySQL：127.0.0.1:3306/fxh，用户名 root。
 可通过 FXH_DB_URL、FXH_DB_USERNAME、FXH_DB_PASSWORD 覆盖，密码不要提交到源码。
 

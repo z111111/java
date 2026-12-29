@@ -21,7 +21,6 @@ spring:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
   global-config:
     db-config:
       id-type: auto
@@ -38,6 +37,3 @@ fxh:
 logging:
   level:
     com.xifeng.fxh: debug
-  pattern:
-    # 日志中输出 traceId，与统一返回的 traceId 对应
-    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId:-}] %-5level %logger{36} - %msg%n"
