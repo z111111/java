@@ -4,6 +4,7 @@
   "private": true,
   "description": "凤香荟小程序移动端 H5 公共骨架（Vue2 + Vant2）",
   "scripts": {
+    "test": "node --test tests/auth-flow.test.cjs",
     "dev": "vue-cli-service serve",
     "build": "vue-cli-service build"
   },

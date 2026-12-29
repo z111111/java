@@ -9,6 +9,9 @@
           <div class="mine-card__sub">{{ userInfo.roleName }} · {{ userInfo.maskedPhone }}</div>
         </div>
       </div>
+      <van-cell-group inset>
+        <van-cell title="切换身份 / 退出登录" is-link :clickable="!loggingOut" @click="onLogout" />
+      </van-cell-group>
       <div class="fxh-placeholder">
         <h3 class="fxh-placeholder__title">我的骨架</h3>
         <p>个人信息入口与菜单待后续切片实现</p>
@@ -21,11 +24,37 @@
 <script>
 import AppNavBar from '@/components/AppNavBar.vue';
 import AppTabbar from '@/components/AppTabbar.vue';
+import { Dialog, Toast } from 'vant';
+import { logout } from '@/api/auth';
 
 /** 我的骨架占位：仅展示当前登录用户基础信息 */
 export default {
   name: 'Mine',
   components: { AppNavBar, AppTabbar },
+  data() {
+    return { loggingOut: false };
+  },
+  methods: {
+    async onLogout() {
+      if (this.loggingOut) return;
+      this.loggingOut = true;
+      try {
+        await Dialog.confirm({ title: '切换身份', message: '确认退出当前账号？' });
+      } catch (error) {
+        this.loggingOut = false;
+        return;
+      }
+      try {
+        await logout();
+        await this.$store.dispatch('Logout');
+        await this.$router.replace({ name: 'login' });
+      } catch (error) {
+        if (!error || !error.notified) Toast('退出失败，请稍后重试');
+      } finally {
+        this.loggingOut = false;
+      }
+    }
+  },
   computed: {
     userInfo() {
       return this.$store.state.userInfo;

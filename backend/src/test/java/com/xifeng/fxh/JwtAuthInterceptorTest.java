@@ -13,6 +13,10 @@ import com.xifeng.fxh.entity.SysUser;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
+import java.time.Duration;
 import com.xifeng.fxh.mapper.SysLoginLogMapper;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
@@ -56,6 +60,18 @@ class JwtAuthInterceptorTest {
     @SuppressWarnings("unchecked")
     void mockRedis() {
         when(redis.opsForValue()).thenReturn(mock(ValueOperations.class));
+    }
+
+    @Test
+    void logoutRevokesTokenAndRejectsReuse() throws Exception {
+        String token = jwtTokenService.createToken(1L, "terminal");
+        mockMvc.perform(post("/api/fxh/v1/auth/logout").header("jwt", token))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.code").value(0));
+        verify(redis.opsForValue()).set(anyString(), eq("1"), any(Duration.class));
+        when(redis.hasKey(anyString())).thenReturn(true);
+        mockMvc.perform(get("/api/fxh/v1/auth/me").header("jwt", token))
+                .andExpect(jsonPath("$.code").value(40102));
+        assertNull(AuthContext.get());
     }
 
     @ParameterizedTest

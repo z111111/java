@@ -24,19 +24,19 @@ service.interceptors.request.use((config) => {
 function handleResult(res) {
   if (!res || typeof res.code !== 'number') {
     Toast(getErrorMessage(50001));
-    return Promise.reject(new Error('响应格式异常'));
+    return Promise.reject(Object.assign(new Error('响应格式异常'), { notified: true }));
   }
   if (res.code === 0) {
     return res.data;
   }
   if (res.code === 40102) {
     store.commit('CLEAR_AUTH');
-    if (router.currentRoute.name !== 'login') {
-      router.push({ name: 'login' });
+    if (router.currentRoute.name && router.currentRoute.name !== 'login') {
+      router.replace({ name: 'login' });
     }
   }
   Toast(getErrorMessage(res.code, res.message));
-  return Promise.reject(res);
+  return Promise.reject(Object.assign(new Error(res.message), res, { notified: true }));
 }
 
 service.interceptors.response.use(
@@ -47,6 +47,7 @@ service.interceptors.response.use(
       return handleResult(res);
     }
     Toast('网络异常，请稍后重试');
+    error.notified = true;
     return Promise.reject(error);
   }
 );

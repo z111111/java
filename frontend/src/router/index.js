@@ -71,6 +71,10 @@ router.beforeEach((to, from, next) => {
     next({ name: 'login' });
     return;
   }
+  if (to.name === 'login' && store.getters.isLogin) {
+    next({ name: 'home', replace: true });
+    return;
+  }
   next();
 });
 

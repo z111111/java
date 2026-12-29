@@ -1,11 +1,11 @@
-# 开发环境配置：仅留连接占位，不写真实账号密码
+# 开发环境：默认连接本机 fxh，密码通过环境变量注入
 # 本地启动时通过环境变量 FXH_DB_URL / FXH_DB_USERNAME / FXH_DB_PASSWORD 注入
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: ${FXH_DB_URL:jdbc:mysql://127.0.0.1:3306/fxh?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false}
-    username: ${FXH_DB_USERNAME:}
-    password: ${FXH_DB_PASSWORD:}
+    username: ${FXH_DB_USERNAME:root}
+    password: ${FXH_DB_PASSWORD:88888888}
     hikari:
       # 无数据库时延迟建连，保证骨架可独立启动
       initialization-fail-timeout: -1

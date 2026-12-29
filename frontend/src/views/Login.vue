@@ -41,7 +41,7 @@
         {{ role === 'terminal' ? '终端账号申请' : '促销员账号申请' }}
       </div>
       <div class="login-slogan">中国红 · 红西凤</div>
-      <van-checkbox v-model="agree" class="login-agree">
+      <van-checkbox v-model="agree" :disabled="loading" class="login-agree">
         我已阅读并同意<a @click.stop="tip('《用户隐私协议》待补充')">《用户隐私协议》</a>
       </van-checkbox>
       <div class="login-foot">本小程序仅限内部人员使用</div>
@@ -90,10 +90,13 @@ export default {
           role: this.role,
           agreementAccepted: this.agree
         });
-        this.$store.dispatch('LoginSuccess', res);
-        this.$router.push({ name: 'home' });
+        await this.$store.dispatch('LoginSuccess', res);
+        this.password = '';
+        await this.$router.replace({ name: 'home' });
       } catch (err) {
-        Toast(getErrorMessage(err && err.code, err && err.message));
+        if (!err || !err.notified) {
+          Toast(getErrorMessage(err && err.code, err && err.message));
+        }
       } finally {
         this.loading = false;
       }

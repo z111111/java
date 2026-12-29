@@ -31,6 +31,10 @@ export default new Vuex.Store({
   actions: {
     /** 登录成功后同步保存 token 与用户信息 */
     LoginSuccess({ commit }, payload) {
+      if (!payload || typeof payload.token !== 'string' || !payload.token.trim()
+          || !payload.user || !['terminal', 'promoter'].includes(payload.user.role)) {
+        throw new Error('登录响应异常，请稍后重试');
+      }
       commit('SET_TOKEN', payload.token);
       commit('SET_USER_INFO', payload.user);
     },
