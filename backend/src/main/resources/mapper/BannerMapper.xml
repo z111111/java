@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xifeng.fxh.mapper.BannerMapper">
+    <select id="selectVisible" resultType="com.xifeng.fxh.vo.BannerVO">
+        SELECT id, title, image_url
+        FROM home_banner
+        WHERE deleted = 0
+          AND status = 'active'
+          AND (start_time IS NULL OR start_time &lt;= CURRENT_TIMESTAMP)
+          AND (end_time IS NULL OR end_time &gt; CURRENT_TIMESTAMP)
+        ORDER BY sort_order ASC, id ASC
+    </select>
+</mapper>

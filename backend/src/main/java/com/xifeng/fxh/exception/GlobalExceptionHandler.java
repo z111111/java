@@ -42,7 +42,7 @@ public class GlobalExceptionHandler {
             MethodArgumentTypeMismatchException.class, HttpMessageNotReadableException.class, IllegalArgumentException.class})
     @ResponseStatus(HttpStatus.OK)
     public Result<Void> handleParamException(Exception e) {
-        log.warn("参数校验失败: {}", e.getMessage(), e);
+        log.warn("参数校验失败 type={}", e.getClass().getSimpleName());
         return Result.fail(ErrorCode.PARAM_INVALID);
     }
 

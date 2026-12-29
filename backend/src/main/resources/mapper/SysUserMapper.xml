@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xifeng.fxh.mapper.SysUserMapper">
+    <select id="selectUserInfo" resultType="com.xifeng.fxh.vo.UserInfoVO">
+        SELECT u.id AS user_id, u.user_code, u.phone, u.real_name, u.role, u.agreement_version,
+               CASE WHEN u.role = 'terminal' THEN t.org_name ELSE p.org_name END AS org_name,
+               CASE WHEN u.role = 'terminal' THEN t.terminal_name END AS terminal_name,
+               CASE WHEN u.role = 'promoter' THEN d.dealer_name END AS dealer_name
+        FROM sys_user u
+        LEFT JOIN terminal_info t ON t.user_id = u.id AND t.deleted = 0
+        LEFT JOIN promoter_info p ON p.user_id = u.id AND p.deleted = 0
+        LEFT JOIN base_dealer d ON d.id = p.dealer_id AND d.deleted = 0
+        WHERE u.id = #{userId} AND u.deleted = 0 AND u.status = 'active'
+    </select>
+
+    <select id="selectByPhone" resultType="com.xifeng.fxh.entity.SysUser">
+        SELECT id, user_code, phone, password_hash, real_name, role, status,
+               agreement_version, agree_time, last_login_time, last_login_ip,
+               remark, create_by, create_time, update_by, update_time, deleted
+        FROM sys_user
+        WHERE phone = #{phone} AND deleted = 0
+    </select>
+
+    <update id="updateLoginInfo">
+        UPDATE sys_user
+        SET last_login_time = #{now}, last_login_ip = #{ip},
+            agreement_version = 'V1.0', agree_time = #{now}
+        WHERE id = #{userId} AND deleted = 0
+    </update>
+</mapper>

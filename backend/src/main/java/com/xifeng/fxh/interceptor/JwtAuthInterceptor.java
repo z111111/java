@@ -50,7 +50,7 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
             AuthContext.set(userId, role, token);
             return true;
         } catch (JwtException | IllegalArgumentException e) {
-            log.warn("jwt 校验失败 uri={} reason={}", request.getRequestURI(), e.getMessage());
+            log.warn("jwt 校验失败 type={}", e.getClass().getSimpleName());
             return reject(response);
         }
     }

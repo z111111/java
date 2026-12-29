@@ -1,6 +1,5 @@
 package com.xifeng.fxh.service;
 
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.xifeng.fxh.common.ErrorCode;
 import com.xifeng.fxh.dto.LoginRequest;
 import com.xifeng.fxh.entity.SysLoginLog;
@@ -51,7 +50,7 @@ public class AuthService {
             if (failures != null && Long.parseLong(failures) >= 5) {
                 throw new BizException(ErrorCode.TOO_FREQUENT);
             }
-            user = userMapper.selectOne(Wrappers.<SysUser>lambdaQuery().eq(SysUser::getPhone, request.getPhone()));
+            user = userMapper.selectByPhone(request.getPhone());
             if (user != null && !"active".equals(user.getStatus())) {
                 throw new BizException(ErrorCode.ACCOUNT_DISABLED);
             }
@@ -65,9 +64,7 @@ public class AuthService {
                         ? ErrorCode.TOO_FREQUENT : ErrorCode.ACCOUNT_OR_PASSWORD_ERROR);
             }
             LocalDateTime now = LocalDateTime.now();
-            userMapper.update(null, Wrappers.<SysUser>lambdaUpdate().eq(SysUser::getId, user.getId())
-                    .set(SysUser::getLastLoginTime, now).set(SysUser::getLastLoginIp, ip)
-                    .set(SysUser::getAgreementVersion, "V1.0").set(SysUser::getAgreeTime, now));
+            userMapper.updateLoginInfo(user.getId(), now, ip);
             UserInfoVO info = me(user.getId());
             LoginVO result = new LoginVO();
             result.setToken(tokenService.createToken(user.getId(), user.getRole()));
@@ -101,6 +98,6 @@ public class AuthService {
         log.setResult(error == null ? "success" : "fail");
         log.setFailReason(error == null ? null : error.getMessage());
         log.setLoginTime(LocalDateTime.now());
-        logMapper.insert(log);
+        logMapper.insertLog(log);
     }
 }

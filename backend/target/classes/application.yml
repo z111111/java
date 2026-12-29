@@ -10,6 +10,9 @@ spring:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai
 
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+
 # 自定义 jwt 请求头配置
 fxh:
   jwt:

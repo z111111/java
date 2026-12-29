@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xifeng.fxh.mapper.SysLoginLogMapper">
+    <insert id="insertLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_login_log
+            (user_id, phone, role, login_type, ip, user_agent, result, fail_reason, login_time)
+        VALUES
+            (#{userId}, #{phone}, #{role}, #{loginType}, #{ip}, #{userAgent},
+             #{result}, #{failReason}, #{loginTime})
+    </insert>
+</mapper>
