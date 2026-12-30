@@ -30,6 +30,8 @@ mybatis-plus:
       logic-not-delete-value: 0
 
 fxh:
+  sms:
+    local-enabled: ${FXH_LOCAL_SMS_ENABLED:true}
   jwt:
     # 通过 FXH_JWT_SECRET 注入 Base64 编码的 HS256 密钥；为空时运行时生成临时密钥（仅用于本地骨架联调）
     secret: ${FXH_JWT_SECRET:}

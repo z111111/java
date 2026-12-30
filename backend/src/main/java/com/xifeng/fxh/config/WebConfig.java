@@ -33,6 +33,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .addPathPatterns("/api/fxh/v1/**")
                 .excludePathPatterns(
                         "/api/fxh/v1/auth/login",
+                        "/api/fxh/v1/auth/reset-password",
                         "/api/fxh/v1/auth/sms/send"
                 );
     }

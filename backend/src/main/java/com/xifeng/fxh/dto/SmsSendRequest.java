@@ -18,4 +18,8 @@ public class SmsSendRequest {
     /** 场景：login / reset_pwd */
     @NotBlank(message = "场景不能为空")
     private String scene;
+
+    @NotBlank(message = "角色不能为空")
+    @Pattern(regexp = "terminal|promoter", message = "角色不支持")
+    private String role;
 }

@@ -10,6 +10,7 @@ import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 import com.xifeng.fxh.service.JwtTokenService;
+import com.xifeng.fxh.common.ErrorCode;
 import com.xifeng.fxh.config.SqlLoggingInterceptor;
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
@@ -72,7 +73,7 @@ class BannerIT {
         jdbc.update("UPDATE home_banner SET status = 'disabled'");
         add("http-banner", "active", 0, 0, null, null);
         mvc.perform(get("/api/fxh/v1/banners").header("jwt", tokens.createToken(1L, "terminal")))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.code").value(0))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.code").value(ErrorCode.SUCCESS.getCode()))
                 .andExpect(jsonPath("$.data.length()").value(1))
                 .andExpect(jsonPath("$.data[0].title").value("http-banner"))
                 .andExpect(jsonPath("$.data[0].imageUrl").value("/test.png"))

@@ -129,6 +129,7 @@ test('request sends jwt and clears state on unauthorized; network error is marke
     process: { env: {} }
   });
   assert.equal(beforeRequest({}).headers.jwt, 'test-jwt');
+  for (const code of [0, 200]) assert.equal(onSuccess({ data: { code, data: 'ok' } }), 'ok');
   await assert.rejects(onSuccess({ data: { code: 40102, message: 'expired' } }), error => error.notified);
   assert.deepEqual(events, ['CLEAR_AUTH', 'login', '40102']);
   const networkError = new Error('offline');

@@ -9,8 +9,10 @@ E:\项目\app2\backend\src\main\java\com\xifeng\fxh\config\TraceIdFilter.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\config\WebConfig.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\controller\AuthController.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\controller\BannerController.java
+E:\项目\app2\backend\src\main\java\com\xifeng\fxh\controller\PasswordResetController.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\dto\ChangePasswordRequest.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\dto\LoginRequest.java
+E:\项目\app2\backend\src\main\java\com\xifeng\fxh\dto\ResetPasswordRequest.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\dto\SmsSendRequest.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\dto\UpdateProfileRequest.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\entity\BaseDealer.java
@@ -27,9 +29,11 @@ E:\项目\app2\backend\src\main\java\com\xifeng\fxh\interceptor\AuthContext.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\interceptor\JwtAuthInterceptor.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\mapper\BannerMapper.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\mapper\SysLoginLogMapper.java
+E:\项目\app2\backend\src\main\java\com\xifeng\fxh\mapper\SysSmsCodeMapper.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\mapper\SysUserMapper.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\service\AuthService.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\service\JwtTokenService.java
+E:\项目\app2\backend\src\main\java\com\xifeng\fxh\service\PasswordResetService.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\service\SmsRateLimiter.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\service\TokenBlacklistService.java
 E:\项目\app2\backend\src\main\java\com\xifeng\fxh\vo\BannerVO.java

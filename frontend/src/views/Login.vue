@@ -29,7 +29,7 @@
 
       <div class="login-assist">
         <span @click="tip('验证码登录待实现')">验证码登录</span>
-        <span @click="tip('忘记密码待实现')">忘记密码？</span>
+        <a href="#/forgot-password" @click.prevent="onForgotPassword">忘记密码？</a>
       </div>
       <button class="fxh-primary-btn" :disabled="loading" @click="onLogin">
         {{ loading ? '登录中...' : '登 录' }}
@@ -67,6 +67,11 @@ export default {
     };
   },
   methods: {
+    onForgotPassword() {
+      if (this.loading) return;
+      this.password = '';
+      this.$router.push({ name: 'forgotPassword', query: { phone: this.phone.trim(), role: this.role } });
+    },
     switchRole(role) {
       if (this.loading) return;
       this.role = role;

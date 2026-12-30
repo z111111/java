@@ -6,14 +6,18 @@ import { ROLE, mockUser, mockToken, mockResolve, mockReject } from '@/utils/mock
 const USE_MOCK = process.env.VUE_APP_MOCK === 'true';
 
 /** 1. 发送短信验证码（契约 3.1） */
-export function sendSmsCode(phone, scene) {
-  if (USE_MOCK) {
+export function sendSmsCode(phone, scene, role) {
+  if (USE_MOCK && scene !== 'reset_pwd') {
     if (!/^1[3-9]\d{9}$/.test(phone || '')) {
       return mockReject(40002, '手机号格式错误');
     }
     return mockResolve({ cooldown: 60, expireIn: 300 });
   }
-  return request.post('/auth/sms/send', { phone, scene });
+  return request.post('/auth/sms/send', { phone, scene, role });
+}
+
+export function resetPassword(params) {
+  return request.post('/auth/reset-password', params);
 }
 
 /** 2. 登录（契约 3.2） */

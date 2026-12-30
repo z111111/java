@@ -26,7 +26,7 @@ function handleResult(res) {
     Toast(getErrorMessage(50001));
     return Promise.reject(Object.assign(new Error('响应格式异常'), { notified: true }));
   }
-  if (res.code === 0) {
+  if (res.code === 0 || res.code === 200) {
     return res.data;
   }
   if (res.code === 40102) {

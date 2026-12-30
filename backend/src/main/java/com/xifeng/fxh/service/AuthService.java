@@ -67,7 +67,7 @@ public class AuthService {
             userMapper.updateLoginInfo(user.getId(), now, ip);
             UserInfoVO info = me(user.getId());
             LoginVO result = new LoginVO();
-            result.setToken(tokenService.createToken(user.getId(), user.getRole()));
+            result.setToken(tokenService.createToken(user.getId(), user.getRole(), user.getTokenVersion()));
             result.setExpireIn(tokenService.getExpireIn());
             result.setUser(info);
             record(request, user, ip, userAgent, null);

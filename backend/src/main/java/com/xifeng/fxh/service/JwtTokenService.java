@@ -42,10 +42,15 @@ public class JwtTokenService {
 
     /** 签发 jwt：subject 为 userId，附带 role 声明 */
     public String createToken(Long userId, String role) {
+        return createToken(userId, role, 0L);
+    }
+
+    public String createToken(Long userId, String role, Long tokenVersion) {
         Date now = new Date();
         return Jwts.builder()
                 .subject(String.valueOf(userId))
                 .claim("role", role)
+                .claim("tokenVersion", tokenVersion)
                 .issuedAt(now)
                 .expiration(new Date(now.getTime() + expireIn * 1000))
                 .signWith(secretKey)

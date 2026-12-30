@@ -9,6 +9,7 @@ import Mall from '@/views/Mall.vue';
 import Mine from '@/views/Mine.vue';
 import Profile from '@/views/Profile.vue';
 import ChangePwd from '@/views/ChangePwd.vue';
+import ForgotPassword from '@/views/ForgotPassword.vue';
 import PlaceholderPage from '@/components/PlaceholderPage.vue';
 
 Vue.use(VueRouter);
@@ -50,6 +51,7 @@ const PLACEHOLDER_ROUTES = [
 const routes = [
   { path: '/', redirect: '/login' },
   { path: '/login', name: 'login', component: Login, meta: { title: '登录' } },
+  { path: '/forgot-password', name: 'forgotPassword', component: ForgotPassword, meta: { title: '忘记密码' } },
   { path: '/home', name: 'home', component: Home, meta: { title: '首页', tabbar: true } },
   { path: '/workbench', name: 'workbench', component: Workbench, meta: { title: '工作台', tabbar: true } },
   { path: '/mall', name: 'mall', component: Mall, meta: { title: '商城', tabbar: true } },
@@ -67,7 +69,7 @@ const router = new VueRouter({
 
 /** 未登录时统一跳登录页；骨架阶段不做角色级权限拦截 */
 router.beforeEach((to, from, next) => {
-  if (to.name !== 'login' && !store.getters.isLogin) {
+  if (!['login', 'forgotPassword'].includes(to.name) && !store.getters.isLogin) {
     next({ name: 'login' });
     return;
   }

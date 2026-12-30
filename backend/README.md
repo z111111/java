@@ -33,6 +33,7 @@ SELECT COUNT(*) AS user_count FROM sys_user WHERE deleted = 0;
 
 init.sql 仅通过 IF NOT EXISTS 创建数据库及 6 张表，不删除已有数据，不创建登录账号。
 已有表的字段结构不会自动更新。
+忘记密码功能的已有库需另外执行 `sql/reset-password.sql`，使用与接口说明见 [PASSWORD-RESET-API.md](PASSWORD-RESET-API.md)。
 
 ## 启动
 

@@ -23,6 +23,8 @@ public class SysUser extends BaseEntity {
     private String phone;
     /** 密码哈希（BCrypt） */
     private String passwordHash;
+    /** 密码重置后递增，使此前签发的 token 失效。 */
+    private Long tokenVersion;
     /** 姓名/名称（个人中心可修改） */
     private String realName;
     /** 角色：terminal-终端门店，promoter-促销员 */

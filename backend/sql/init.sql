@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS `sys_user` (
   `user_code` VARCHAR(32) NOT NULL COMMENT '用户编码：终端 ZD000128 / 促销员 YXY0007',
   `phone` VARCHAR(20) NOT NULL COMMENT '手机号（登录账号，唯一）',
   `password_hash` VARCHAR(100) NOT NULL COMMENT '密码哈希（BCrypt）',
+  `token_version` BIGINT NOT NULL DEFAULT 0 COMMENT '密码重置后递增，令旧登录凭证失效',
   `real_name` VARCHAR(64) NOT NULL COMMENT '姓名/名称（个人中心可修改）',
   `role` VARCHAR(20) NOT NULL COMMENT '角色：terminal-终端门店，promoter-促销员',
   `status` VARCHAR(20) NOT NULL DEFAULT 'pending' COMMENT '账号状态：pending-待开通，active-正常，disabled-停用',

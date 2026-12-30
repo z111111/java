@@ -10,7 +10,7 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum ErrorCode {
 
-    SUCCESS(0, "success"),
+    SUCCESS(200, "success"),
     PARAM_INVALID(40001, "参数校验失败"),
     PHONE_INVALID(40002, "手机号格式错误"),
     ROLE_NOT_MATCH(40003, "角色与账号不匹配"),

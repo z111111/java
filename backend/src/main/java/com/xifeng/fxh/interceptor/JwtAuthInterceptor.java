@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.xifeng.fxh.common.ErrorCode;
 import com.xifeng.fxh.common.Result;
 import com.xifeng.fxh.service.JwtTokenService;
+import com.xifeng.fxh.mapper.SysUserMapper;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,6 +29,7 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
 
     private final JwtTokenService jwtTokenService;
     private final ObjectMapper objectMapper;
+    private final SysUserMapper users;
 
     @Value("${fxh.jwt.header:jwt}")
     private String jwtHeader;
@@ -45,6 +47,12 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
             Long userId = Long.valueOf(claims.getSubject());
             String role = claims.get("role", String.class);
             if (role == null || role.isBlank()) {
+                return reject(response);
+            }
+            Long currentVersion = users.selectTokenVersion(userId);
+            Number tokenVersion = claims.get("tokenVersion", Number.class);
+            long version = tokenVersion == null ? 0 : tokenVersion.longValue();
+            if (currentVersion == null || currentVersion != version) {
                 return reject(response);
             }
             AuthContext.set(userId, role, token);

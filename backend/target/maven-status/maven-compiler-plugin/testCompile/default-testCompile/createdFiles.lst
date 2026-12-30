@@ -1,3 +1,5 @@
 com\xifeng\fxh\BannerIT.class
 com\xifeng\fxh\AccountMapperIT.class
 com\xifeng\fxh\GlobalLoggingTest.class
+com\xifeng\fxh\PasswordResetAvailabilityTest.class
+com\xifeng\fxh\PasswordResetIT.class

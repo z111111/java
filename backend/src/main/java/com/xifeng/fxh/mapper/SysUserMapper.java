@@ -16,6 +16,12 @@ public interface SysUserMapper extends BaseMapper<SysUser> {
 
     SysUser selectByPhone(@Param("phone") String phone);
 
+    SysUser selectForPasswordReset(@Param("phone") String phone);
+
+    Long selectTokenVersion(@Param("userId") Long userId);
+
+    int resetPassword(@Param("userId") Long userId, @Param("passwordHash") String passwordHash);
+
     int updateLoginInfo(@Param("userId") Long userId, @Param("now") LocalDateTime now,
                         @Param("ip") String ip);
 }
