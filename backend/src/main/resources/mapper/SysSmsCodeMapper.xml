@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xifeng.fxh.mapper.SysSmsCodeMapper">
+    <insert id="insertCode" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_sms_code (phone, scene, code_hash, expire_time, used, send_ip)
+        VALUES (#{phone}, #{scene}, #{codeHash}, #{expireTime}, 0, #{sendIp})
+    </insert>
+    <select id="selectLatestForUpdate" resultType="com.xifeng.fxh.entity.SysSmsCode">
+        SELECT id, phone, scene, code_hash, expire_time, used
+        FROM sys_sms_code
+        WHERE phone = #{phone} AND scene = #{scene}
+        ORDER BY id DESC LIMIT 1
+        FOR UPDATE
+    </select>
+    <update id="consume">
+        UPDATE sys_sms_code SET used = 1
+        WHERE id = #{id} AND used = 0 AND expire_time &gt; CURRENT_TIMESTAMP
+    </update>
+</mapper>

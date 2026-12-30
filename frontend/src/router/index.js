@@ -10,6 +10,8 @@ import Mine from '@/views/Mine.vue';
 import Profile from '@/views/Profile.vue';
 import ChangePwd from '@/views/ChangePwd.vue';
 import ForgotPassword from '@/views/ForgotPassword.vue';
+import ChannelActivityList from '@/views/ChannelActivityList.vue';
+import ChannelActivityDetail from '@/views/ChannelActivityDetail.vue';
 import PlaceholderPage from '@/components/PlaceholderPage.vue';
 
 Vue.use(VueRouter);
@@ -32,8 +34,6 @@ const PLACEHOLDER_ROUTES = [
   ['result', '操作结果'],
   ['actList', '活动列表'],
   ['actDetail', '活动详情'],
-  ['chActList', '渠道扫码活动'],
-  ['chActDetail', '渠道活动详情'],
   ['chAwardList', '渠道兑奖记录'],
   ['capList', '集盖活动'],
   ['capDetail', '集盖详情'],
@@ -58,6 +58,8 @@ const routes = [
   { path: '/mine', name: 'mine', component: Mine, meta: { title: '我的', tabbar: true } },
   { path: '/profile', name: 'profile', component: Profile, meta: { title: '修改名称' } },
   { path: '/changePwd', name: 'changePwd', component: ChangePwd, meta: { title: '修改密码' } },
+  { path: '/chActList', name: 'chActList', component: ChannelActivityList, meta: { title: '渠道扫码活动' } },
+  { path: '/chActDetail/:id', name: 'chActDetail', component: ChannelActivityDetail, meta: { title: '渠道活动详情' } },
   ...PLACEHOLDER_ROUTES,
   { path: '*', redirect: '/login' }
 ];

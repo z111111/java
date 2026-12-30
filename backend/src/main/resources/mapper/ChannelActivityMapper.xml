@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xifeng.fxh.mapper.ChannelActivityMapper">
+    <select id="selectTerminalId" resultType="java.lang.Long">
+        SELECT t.id FROM sys_user u
+        LEFT JOIN promoter_info p ON u.role = 'promoter' AND p.user_id = u.id
+            AND p.status = 'active' AND p.deleted = 0
+        JOIN terminal_info t ON ((u.role = 'terminal' AND t.user_id = u.id)
+            OR (u.role = 'promoter' AND t.id = p.terminal_id))
+            AND t.status = 'active' AND t.deleted = 0
+        WHERE u.id = #{userId} AND u.status = 'active' AND u.deleted = 0
+    </select>
+
+    <sql id="visible">
+        a.status = 'active' AND a.deleted = 0
+        AND a.type IN ('profit', 'bc', 'reverse')
+        AND a.end_date &gt;= a.start_date
+        AND EXISTS (
+            SELECT 1 FROM terminal_info t
+            JOIN channel_activity_terminal g ON g.terminal_id = t.id
+                AND g.activity_id = a.id AND g.enabled = 1
+            WHERE t.id = #{terminalId} AND t.deleted = 0 AND t.status = 'active'
+              AND (a.terminal_id IS NULL OR a.terminal_id = t.id)
+              AND (a.province IS NULL OR a.province COLLATE utf8mb4_general_ci = t.province)
+              AND (a.city IS NULL OR a.city COLLATE utf8mb4_general_ci = t.city)
+              AND (a.district IS NULL OR a.district COLLATE utf8mb4_general_ci = t.district)
+        )
+    </sql>
+
+    <sql id="fields">
+        CAST(a.id AS CHAR) AS id, a.title, a.type, a.start_date, a.end_date, a.scope_text,
+        CASE WHEN CURRENT_DATE &lt; a.start_date THEN 'upcoming'
+             WHEN CURRENT_DATE &gt; a.end_date THEN 'ended' ELSE 'ongoing' END AS status,
+        (SELECT COUNT(*) FROM channel_activity_award w WHERE w.activity_id = a.id
+            AND w.terminal_id = #{terminalId} AND w.deleted = 0) AS award_count
+    </sql>
+
+    <select id="selectCounts" resultType="com.xifeng.fxh.vo.ChannelActivityCountsVO">
+        SELECT COUNT(*) AS `all`, COALESCE(SUM(a.type = 'profit'), 0) AS profit,
+               COALESCE(SUM(a.type = 'bc'), 0) AS bc, COALESCE(SUM(a.type = 'reverse'), 0) AS reverse
+        FROM channel_activity a WHERE <include refid="visible"/>
+    </select>
+
+    <select id="selectActivities" resultType="com.xifeng.fxh.vo.ChannelActivityVO">
+        SELECT <include refid="fields"/>
+        FROM channel_activity a WHERE <include refid="visible"/>
+        <if test="type != 'all'">AND a.type = #{type}</if>
+        ORDER BY a.sort_order ASC, a.id ASC
+        LIMIT #{pageSize} OFFSET #{offset}
+    </select>
+
+    <select id="selectDetail" resultType="com.xifeng.fxh.vo.ChannelActivityVO">
+        SELECT <include refid="fields"/>, a.rules
+        FROM channel_activity a WHERE a.id = #{id} AND <include refid="visible"/>
+    </select>
+</mapper>

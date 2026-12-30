@@ -17,6 +17,7 @@
       <div v-else class="home-banner__state">暂无轮播图</div>
     </section>
     <div class="fxh-page-body">
+      <van-cell title="渠道扫码活动" icon="scan" is-link :to="{ name: 'chActList' }" />
       <div class="fxh-placeholder">
         <h3 class="fxh-placeholder__title">首页骨架</h3>
         <p>角色权益与数据展示待后续切片实现</p>

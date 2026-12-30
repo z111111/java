@@ -6,6 +6,7 @@ com\xifeng\fxh\mapper\SysSmsCodeMapper.class
 com\xifeng\fxh\entity\TerminalInfo.class
 com\xifeng\fxh\controller\BannerController.class
 com\xifeng\fxh\entity\SysLoginLog.class
+com\xifeng\fxh\mapper\ChannelActivityMapper.class
 com\xifeng\fxh\service\PasswordResetService.class
 com\xifeng\fxh\entity\SysSmsCode.class
 com\xifeng\fxh\interceptor\AuthContext.class
@@ -18,7 +19,9 @@ com\xifeng\fxh\dto\UpdateProfileRequest.class
 com\xifeng\fxh\entity\BaseDealer.class
 com\xifeng\fxh\config\WebConfig.class
 com\xifeng\fxh\service\TokenBlacklistService.class
+com\xifeng\fxh\controller\ChannelActivityController.class
 com\xifeng\fxh\mapper\SysUserMapper.class
+com\xifeng\fxh\vo\ChannelActivityPageVO.class
 com\xifeng\fxh\controller\PasswordResetController.class
 com\xifeng\fxh\config\MybatisPlusConfig.class
 com\xifeng\fxh\controller\AuthController.class
@@ -31,10 +34,13 @@ com\xifeng\fxh\entity\PromoterInfo.class
 com\xifeng\fxh\entity\BaseEntity.class
 com\xifeng\fxh\entity\SysUser.class
 com\xifeng\fxh\FxhApplication.class
+com\xifeng\fxh\service\ChannelActivityService.class
 com\xifeng\fxh\dto\SmsSendRequest.class
 com\xifeng\fxh\vo\SmsSendVO.class
 com\xifeng\fxh\config\TraceIdFilter.class
 com\xifeng\fxh\interceptor\AuthContext$AuthUser.class
+com\xifeng\fxh\vo\ChannelActivityCountsVO.class
+com\xifeng\fxh\vo\ChannelActivityVO.class
 com\xifeng\fxh\dto\ResetPasswordRequest.class
 com\xifeng\fxh\config\RedisConfig.class
 com\xifeng\fxh\exception\GlobalExceptionHandler.class
